@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>君子养成手册 · 写给普通人的修身功课</title>
+  <meta name="description" content="一本可以揣在口袋里的君子养成手册：以古训为骨，以白话为肉，以每日可行的小事为路。六章修身功课，配今日功过格。" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700;900&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <div class="paper-grain" aria-hidden="true"></div>
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollBar"></span></div>
+
+  <header class="site-nav" id="siteNav">
+    <a class="brand" href="#top">
+      <svg class="brand-seal" viewBox="0 0 40 40" aria-hidden="true">
+        <rect x="2" y="2" width="36" height="36" rx="6" fill="currentColor" />
+        <text x="20" y="28" font-size="20" font-family="'Noto Serif SC', serif" font-weight="700" fill="#f5efe3" text-anchor="middle">君</text>
+      </svg>
+      <span class="brand-text">君子养成手册</span>
+    </a>
+    <nav class="nav-links" aria-label="主导航">
+      <a href="#preface">卷首</a>
+      <a href="#chapters">六章</a>
+      <a href="#daily">日课</a>
+    </nav>
+    <button class="toc-toggle" id="tocToggle" aria-expanded="false" aria-controls="tocDrawer">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10" /></svg>
+      <span>目录</span>
+    </button>
+  </header>
+
+  <aside class="toc-drawer" id="tocDrawer" aria-hidden="true" aria-label="章节目录">
+    <div class="toc-inner">
+      <div class="toc-head">
+        <span class="toc-label">目 录</span>
+        <button class="toc-close" id="tocClose" aria-label="关闭目录">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+        </button>
+      </div>
+      <nav class="toc-list" id="tocList"></nav>
+      <div class="toc-foot">
+        <span>修身 · 慎独 · 笃行</span>
+      </div>
+    </div>
+  </aside>
+  <div class="toc-backdrop" id="tocBackdrop" hidden></div>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="hero-title-col">
+          <div class="hero-vertical" aria-hidden="true">
+            <span>君</span><span>子</span><span>养</span><span>成</span><span>手</span><span>册</span>
+          </div>
+          <div class="hero-title-line"></div>
+          <span class="hero-title-caption">修 身 功 课</span>
+        </div>
+        <div class="hero-copy-col">
+          <p class="hero-eyebrow reveal">一卷 · 写给普通人的修身功课</p>
+          <h1 class="hero-headline reveal">不问出身，<br />只问肯不肯日日<br />打磨自己。</h1>
+          <p class="hero-lead reveal">一本可以揣在口袋里的君子养成手册。以古训为骨，以白话为肉，以每日可行的小事为路。读它不必焚香沐浴，只需愿意从今天开始。</p>
+          <div class="hero-actions reveal">
+            <a href="#preface" class="btn btn-primary">开卷 · 从卷首读起</a>
+            <a href="#daily" class="btn btn-ghost">直达 · 今日功过格</a>
+          </div>
+          <div class="hero-seal reveal" aria-hidden="true">
+            <svg viewBox="0 0 64 64">
+              <rect x="3" y="3" width="58" height="58" rx="6" fill="none" stroke="currentColor" stroke-width="2" />
+              <text x="32" y="27" font-size="15" font-family="'Noto Serif SC', serif" font-weight="700" fill="currentColor" text-anchor="middle">慎</text>
+              <text x="32" y="47" font-size="15" font-family="'Noto Serif SC', serif" font-weight="700" fill="currentColor" text-anchor="middle">独</text>
+            </svg>
+            <span>慎独 · 笃行</span>
+          </div>
+        </div>
+      </div>
+      <a class="scroll-cue" href="#preface" aria-label="下滑开卷">
+        <span>下滑开卷</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v14M6 12l6 6 6-6" /></svg>
+      </a>
+    </section>
+
+    <section class="preface" id="preface">
+      <div class="section-frame">
+        <div class="preface-aside reveal">
+          <span class="aside-eyebrow" id="prefaceEyebrow">卷首语</span>
+          <h2 class="aside-title" id="prefaceTitle">何为君子</h2>
+          <p class="aside-lead" id="prefaceLead"></p>
+        </div>
+        <div class="preface-main">
+          <div class="preface-body" id="prefaceBody"></div>
+          <div class="pillars" id="prefacePillars"></div>
+          <blockquote class="epigraph reveal" id="prefaceQuote"></blockquote>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapters-wrap" id="chapters">
+      <div class="chapters-intro reveal">
+        <span class="aside-eyebrow">修 身 六 章</span>
+        <h2>六门功课，一个日拱一卒的自己</h2>
+        <p>从立志到处世，六章各自独立，又彼此支撑。不必贪多，一章一章地读，一件一件地做。</p>
+      </div>
+      <div id="chapterList"></div>
+    </section>
+
+    <section class="daily" id="daily">
+      <div class="daily-inner">
+        <div class="daily-head reveal">
+          <span class="aside-eyebrow" id="dailyEyebrow">日课</span>
+          <h2 id="dailyTitle">功过格</h2>
+          <p id="dailyLead"></p>
+        </div>
+        <div class="daily-grid">
+          <div class="daily-card">
+            <div class="daily-checklist" id="dailyChecklist"></div>
+            <div class="daily-note-grid">
+              <label class="note-field">
+                <span>今日一善</span>
+                <textarea id="dailyGood" rows="2" placeholder="今日一善：我做的一件小事……"></textarea>
+              </label>
+              <label class="note-field">
+                <span>今日一过</span>
+                <textarea id="dailyBad" rows="2" placeholder="今日一过：我想改掉的一处……"></textarea>
+              </label>
+            </div>
+            <div class="daily-actions">
+              <span class="daily-saved" id="dailySaved" aria-live="polite"></span>
+              <button class="btn btn-ghost btn-small" id="dailyReset">重置今日</button>
+            </div>
+          </div>
+          <aside class="daily-side">
+            <div class="ring-wrap">
+              <svg class="progress-ring" viewBox="0 0 120 120" aria-hidden="true">
+                <circle class="ring-track" cx="60" cy="60" r="52" />
+                <circle class="ring-fill" id="ringFill" cx="60" cy="60" r="52" />
+              </svg>
+              <div class="ring-center">
+                <span class="ring-count" id="ringCount">0</span>
+                <span class="ring-total">/ 7</span>
+              </div>
+            </div>
+            <p class="ring-caption" id="ringCaption">今日功课，尚未开始。</p>
+            <p class="daily-date" id="dailyDate"></p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="colophon" id="colophon">
+      <div class="colophon-inner reveal">
+        <blockquote id="colophonQuote"></blockquote>
+        <p id="colophonBody"></p>
+        <div class="colophon-seal" id="colophonSeal" aria-hidden="true"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="foot-inner">
+      <span class="foot-mark">君子养成手册</span>
+      <span class="foot-note">以古训为骨 · 以白话为肉 · 以小事为路</span>
+      <span class="foot-year" id="footYear"></span>
+    </div>
+  </footer>
+
+  <button class="back-top" id="backTop" aria-label="回到顶部">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V6M6 12l6-6 6 6" /></svg>
+  </button>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
