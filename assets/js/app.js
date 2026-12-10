@@ -43,7 +43,10 @@
 
     var q = document.getElementById("prefaceQuote");
     q.className = "epigraph reveal";
-    q.innerHTML = esc(p.quote.text) + "<cite>—— " + esc(p.quote.source) + "</cite>";
+    var trans = p.quote.translation
+      ? '<p class="epigraph-trans"><span>译</span>' + esc(p.quote.translation) + "</p>"
+      : "";
+    q.innerHTML = esc(p.quote.text) + "<cite>—— " + esc(p.quote.source) + "</cite>" + trans;
   }
 
   /* ---------- render chapters ---------- */
