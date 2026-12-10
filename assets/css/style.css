@@ -380,6 +380,26 @@ svg { display: block; }
   letter-spacing: 0.04em;
 }
 .epigraph cite { display: block; margin-top: 14px; font-size: 0.9rem; color: var(--ink-faint); font-style: normal; letter-spacing: 0.16em; }
+.epigraph-trans {
+  margin-top: 18px;
+  max-width: 40em;
+  font-size: 0.98rem;
+  line-height: 1.95;
+  letter-spacing: 0.02em;
+  color: var(--ink-soft);
+}
+.epigraph-trans span {
+  display: inline-block;
+  margin-right: 10px;
+  padding: 1px 8px;
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  color: var(--paper);
+  background: var(--cinnabar);
+  border-radius: 2px;
+  vertical-align: 2px;
+}
 
 /* ---------- chapters ---------- */
 .chapters-wrap { padding: clamp(40px, 6vw, 80px) clamp(20px, 5vw, 56px) clamp(60px, 8vw, 120px); }
