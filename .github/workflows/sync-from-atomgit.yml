@@ -1,0 +1,37 @@
+name: Sync from AtomGit
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: atomgit-sync
+  cancel-in-progress: true
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Sync site files from AtomGit main
+        run: |
+          set -e
+          git config user.name "atomgit-sync-bot"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git remote add atomgit https://atomgit.com/chenqilin/gentleman-handbook.git 2>/dev/null || true
+          git fetch --depth=1 atomgit main
+          git checkout FETCH_HEAD -- index.html favicon.svg README.md .gitignore assets
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Already up to date with AtomGit."
+            exit 0
+          fi
+          git commit -m "chore: sync content from AtomGit main"
+          git push origin HEAD:main
