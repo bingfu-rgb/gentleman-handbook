@@ -60,6 +60,12 @@ python3 -m http.server 8000
 - 改文案：只需编辑 `assets/js/data.js`，卷首、六章、日课、结语均在其中，结构清晰。
 - 改视觉：颜色、字体、间距等集中在 `assets/css/style.css` 顶部的 CSS 变量（`:root`），改一处即可换肤。
 
+## 在线地址与自动同步
+
+- 在线浏览：https://bingfu-rgb.github.io/gentleman-handbook/
+- 本仓库（AtomGit）为内容主仓。GitHub 侧通过 `.github/workflows/sync-from-atomgit.yml` 每 15 分钟自动拉取本仓 `main` 的站点文件并发布到 GitHub Pages；也可在 GitHub Actions 页面手动触发「Sync from AtomGit」立即同步。
+- 同步仅使用 GitHub 仓库自带的 `GITHUB_TOKEN`，无需额外配置任何令牌。
+
 ## 贡献
 
 欢迎通过 Issue / PR 参与共建：补充章节、打磨措辞、优化体验皆可。
