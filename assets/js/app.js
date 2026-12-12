@@ -20,6 +20,7 @@
   };
 
   var CHECK_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>';
+  var CROSS_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
 
   /* ---------- render preface ---------- */
   function renderPreface() {
@@ -49,6 +50,27 @@
     q.innerHTML = esc(p.quote.text) + "<cite>—— " + esc(p.quote.source) + "</cite>" + trans;
   }
 
+  /* ---------- render stages ---------- */
+  function renderStages() {
+    var s = DATA.stages;
+    if (!s) return;
+    document.getElementById("stagesEyebrow").textContent = s.eyebrow;
+    document.getElementById("stagesTitle").textContent = s.title;
+    document.getElementById("stagesLead").textContent = s.lead;
+    var box = document.getElementById("stageList");
+    if (!box) return;
+    var groups = [["junior", "初", s.junior], ["senior", "高", s.senior]];
+    box.innerHTML = groups.map(function (g) {
+      var d = g[2];
+      var focuses = d.focuses.map(function (f) { return "<li>" + esc(f) + "</li>"; }).join("");
+      return '<article class="stage-card stage-' + g[0] + ' reveal">' +
+        '<div class="stage-head"><span class="stage-no">' + esc(g[1]) + '</span>' +
+        '<div><h3>' + esc(d.title) + '</h3><p class="stage-sub">' + esc(d.subtitle) + '</p></div></div>' +
+        '<ul class="stage-focus">' + focuses + "</ul>" +
+        "</article>";
+    }).join("");
+  }
+
   /* ---------- render chapters ---------- */
   function renderChapters() {
     var wrap = document.getElementById("chapterList");
@@ -63,6 +85,41 @@
           "</li>";
       }).join("");
 
+      var meaning = (Array.isArray(ch.meaning) ? ch.meaning : [ch.meaning]).map(function (t) {
+        return "<p>" + esc(t) + "</p>";
+      }).join("");
+
+      var junzi = ch.junzi.map(function (t) {
+        return '<li><span class="cm-mark cm-yes">' + CHECK_SVG + '</span><span class="cm-text">' + esc(t) + "</span></li>";
+      }).join("");
+
+      var xiaoren = ch.xiaoren.map(function (o) {
+        return '<li><span class="cm-mark cm-no">' + CROSS_SVG + '</span><span class="cm-text">' + esc(o["do"]) + '<span class="cm-why">' + esc(o.why) + "</span></span></li>";
+      }).join("");
+
+      var scenes = ch.scenes.map(function (s) {
+        return '<div class="scene">' +
+          '<p class="scene-title">' + esc(s.title) + "</p>" +
+          '<div class="scene-row scene-good"><span class="scene-tag">宜</span><span class="scene-text">' + esc(s.good) + "</span></div>" +
+          '<div class="scene-row scene-bad"><span class="scene-tag">忌</span><span class="scene-text">' + esc(s.bad) + "</span></div>" +
+          "</div>";
+      }).join("");
+
+      var mottoTrans = ch.motto.translation
+        ? '<p class="motto-trans"><span>译</span>' + esc(ch.motto.translation) + "</p>"
+        : "";
+
+      var tales = '<div class="tales reveal">' +
+        '<h3 class="practice-head"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M5 8l7-5 7 5"/></svg>故事镜鉴</h3>' +
+        '<div class="tale tale-good"><p class="tale-kicker">正 · 名人少年</p><p class="tale-title">' + esc(ch.story.title) + '</p><p class="tale-body">' + esc(ch.story.body) + '</p><p class="tale-lesson">启示：' + esc(ch.story.lesson) + '</p></div>' +
+        '<div class="tale tale-bad"><p class="tale-kicker">反 · 反面事例</p><p class="tale-title">' + esc(ch.counter.title) + '</p><p class="tale-body">' + esc(ch.counter.body) + '</p><p class="tale-lesson">警示：' + esc(ch.counter.lesson) + '</p></div>' +
+        "</div>";
+
+      var stageNote = '<div class="stage-note">' +
+        '<div class="stage-note-item"><span class="stage-badge">初中</span><p>' + esc(ch.stage.junior) + "</p></div>" +
+        '<div class="stage-note-item"><span class="stage-badge stage-badge-senior">高中</span><p>' + esc(ch.stage.senior) + "</p></div>" +
+        "</div>";
+
       return '<article class="chapter" id="ch-' + esc(ch.id) + '">' +
         '<div class="chapter-rail"><div class="chapter-rail-inner reveal">' +
         '<span class="chapter-num">' + esc(ch.num) + "</span>" +
@@ -76,13 +133,29 @@
         '<blockquote class="motto reveal">' +
         '<p class="motto-text">' + esc(ch.motto.text) + "</p>" +
         "<cite>—— " + esc(ch.motto.source) + "</cite>" +
+        mottoTrans +
         "</blockquote>" +
-        '<p class="meaning reveal">' + esc(ch.meaning) + "</p>" +
+        '<div class="meaning reveal">' + meaning + "</div>" +
+        '<div class="contrast reveal">' +
+        '<div class="contrast-col contrast-junzi">' +
+        '<h4 class="contrast-title">君子如是</h4>' +
+        '<ul class="cm-list">' + junzi + "</ul>" +
+        "</div>" +
+        '<div class="contrast-col contrast-xiaoren">' +
+        '<h4 class="contrast-title">小人如彼</h4>' +
+        '<ul class="cm-list">' + xiaoren + "</ul>" +
+        "</div></div>" +
+        tales +
+        '<div class="scenes reveal">' +
+        '<h3 class="practice-head"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h13"/><circle cx="19" cy="12" r="2"/></svg>场景取舍</h3>' +
+        scenes +
+        "</div>" +
         '<div class="practice-block reveal">' +
-        '<h3 class="practice-head"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h13"/><circle cx="19" cy="12" r="2"/></svg>今日可行</h3>' +
+        '<h3 class="practice-head"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>今日可行</h3>' +
         '<ul class="practice-list">' + practices + "</ul>" +
         "</div>" +
         '<p class="tip reveal">' + esc(ch.tip) + "</p>" +
+        stageNote +
         "</div></article>";
     }).join("");
   }
@@ -91,6 +164,7 @@
   function renderToc() {
     var list = document.getElementById("tocList");
     var items = ['<a class="toc-item" href="#preface" data-target="preface"><span class="toc-idx">卷</span><span class="toc-name">何为君子</span><span class="toc-sub">总纲</span></a>'];
+    items.push('<a class="toc-item" href="#stages" data-target="stages"><span class="toc-idx">段</span><span class="toc-name">初中 / 高中</span><span class="toc-sub">分阶段</span></a>');
     DATA.chapters.forEach(function (ch) {
       items.push('<a class="toc-item" href="#ch-' + esc(ch.id) + '" data-target="ch-' + esc(ch.id) + '">' +
         '<span class="toc-idx">' + esc(ch.num) + "</span>" +
@@ -330,6 +404,7 @@
     });
     var sections = [];
     var pre = document.getElementById("preface"); if (pre) sections.push(["preface", pre]);
+    var stg = document.getElementById("stages"); if (stg) sections.push(["stages", stg]);
     DATA.chapters.forEach(function (ch) { var s = document.getElementById("ch-" + ch.id); if (s) sections.push(["ch-" + ch.id, s]); });
     var daily = document.getElementById("daily"); if (daily) sections.push(["daily", daily]);
 
@@ -358,6 +433,7 @@
 
   document.addEventListener("DOMContentLoaded", function () {
     renderPreface();
+    renderStages();
     renderChapters();
     renderToc();
     renderDaily();

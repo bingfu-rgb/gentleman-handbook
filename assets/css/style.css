@@ -666,6 +666,134 @@ svg { display: block; }
 .back-top:active { transform: scale(0.94); }
 .back-top svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 
+/* ---------- chapter: meaning / contrast / scenes ---------- */
+.meaning p { font-size: 1.06rem; line-height: 2.05; color: var(--ink-soft); margin-bottom: 18px; max-width: 42em; }
+.meaning p:last-child { margin-bottom: 0; }
+.motto-trans {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px dashed rgba(156, 59, 46, 0.25);
+  font-size: 0.96rem;
+  line-height: 1.9;
+  color: var(--ink-soft);
+  letter-spacing: 0.02em;
+}
+.motto-trans span {
+  display: inline-block;
+  margin-right: 10px;
+  padding: 1px 7px;
+  font-family: var(--sans);
+  font-size: 0.74rem;
+  letter-spacing: 0.16em;
+  color: var(--paper);
+  background: var(--cinnabar);
+  border-radius: 2px;
+  vertical-align: 2px;
+}
+
+.contrast {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(20px, 3vw, 44px);
+  margin: 8px 0 42px;
+  border-top: 1px solid var(--line-strong);
+  padding-top: 26px;
+}
+.contrast-col { min-width: 0; }
+.contrast-junzi { border-left: 2px solid var(--cinnabar); padding-left: 20px; }
+.contrast-xiaoren { border-left: 2px solid var(--line-strong); padding-left: 20px; }
+.contrast-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--sans);
+  font-size: 0.9rem;
+  letter-spacing: 0.18em;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+.contrast-junzi .contrast-title { color: var(--cinnabar); }
+.contrast-xiaoren .contrast-title { color: var(--ink-faint); }
+.cm-list { list-style: none; display: flex; flex-direction: column; gap: 13px; }
+.cm-list li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; align-items: start; }
+.cm-mark { width: 20px; height: 20px; margin-top: 4px; display: grid; place-items: center; border-radius: 50%; flex-shrink: 0; }
+.cm-mark svg { width: 12px; height: 12px; fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.cm-yes { background: var(--cinnabar); }
+.cm-yes svg { stroke: #faf3e6; }
+.cm-no { border: 1.4px solid var(--line-strong); }
+.cm-no svg { stroke: var(--ink-faint); }
+.cm-text { font-size: 0.98rem; line-height: 1.75; color: var(--ink-soft); }
+.cm-why { display: block; margin-top: 4px; font-size: 0.88rem; line-height: 1.65; color: var(--ink-faint); }
+
+.scenes { margin-bottom: 34px; }
+.scene { padding: 18px 0; border-bottom: 1px dashed var(--line); }
+.scene:last-child { border-bottom: none; }
+.scene-title { font-size: 1.02rem; font-weight: 600; color: var(--ink); margin-bottom: 12px; letter-spacing: 0.02em; }
+.scene-row { display: grid; grid-template-columns: 30px 1fr; gap: 12px; align-items: start; padding: 7px 0; }
+.scene-tag {
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 4px;
+  font-family: var(--sans);
+  font-size: 0.82rem;
+}
+.scene-good .scene-tag { background: var(--cinnabar); color: var(--paper); }
+.scene-bad .scene-tag { border: 1px solid var(--line-strong); color: var(--ink-faint); }
+.scene-text { font-size: 0.98rem; line-height: 1.8; color: var(--ink-soft); }
+.scene-bad .scene-text { color: var(--ink-faint); }
+
+@media (max-width: 720px) {
+  .contrast { grid-template-columns: 1fr; gap: 26px; }
+}
+
+/* ---------- stage guide ---------- */
+.stages { padding: clamp(70px, 10vw, 130px) clamp(20px, 5vw, 56px); }
+.stages-inner { max-width: var(--maxw); margin: 0 auto; }
+.stages-head { max-width: 52em; margin-bottom: clamp(28px, 4vw, 50px); }
+.stages-head h2 { font-size: clamp(1.9rem, 3.4vw, 2.8rem); font-weight: 700; letter-spacing: 0.06em; margin-bottom: 16px; }
+.stages-lead { font-size: 1.05rem; line-height: 1.95; color: var(--ink-soft); }
+.stage-list { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 4vw, 56px); }
+.stage-card { padding: clamp(24px, 3vw, 38px); border: 1px solid var(--line); border-radius: 8px; background: var(--card); box-shadow: 0 24px 50px -40px rgba(34, 31, 25, 0.55); }
+.stage-junior { border-top: 3px solid var(--cinnabar); }
+.stage-senior { border-top: 3px solid var(--ink-soft); }
+.stage-head { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; }
+.stage-no { width: 52px; height: 52px; flex-shrink: 0; display: grid; place-items: center; border-radius: 50%; font-size: 1.5rem; font-weight: 900; color: var(--paper); background: var(--cinnabar); }
+.stage-senior .stage-no { background: var(--ink-soft); }
+.stage-head h3 { font-size: 1.25rem; font-weight: 700; letter-spacing: 0.06em; }
+.stage-sub { font-size: 0.9rem; color: var(--ink-faint); margin-top: 4px; }
+.stage-focus { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.stage-focus li { position: relative; padding-left: 22px; font-size: 0.98rem; line-height: 1.8; color: var(--ink-soft); }
+.stage-focus li::before { content: ""; position: absolute; left: 4px; top: 12px; width: 6px; height: 6px; border-radius: 50%; background: var(--cinnabar); }
+
+/* ---------- tales ---------- */
+.tales { margin-bottom: 36px; }
+.tale { padding: 22px 24px; border-radius: 6px; margin-bottom: 16px; }
+.tale-good { background: rgba(156, 59, 46, 0.045); border-left: 3px solid var(--cinnabar); }
+.tale-bad { background: rgba(34, 31, 25, 0.045); border-left: 3px solid var(--line-strong); }
+.tale-kicker { font-family: var(--sans); font-size: 0.78rem; letter-spacing: 0.2em; color: var(--cinnabar); margin-bottom: 8px; }
+.tale-bad .tale-kicker { color: var(--ink-faint); }
+.tale-title { font-size: 1.1rem; font-weight: 700; letter-spacing: 0.04em; margin-bottom: 10px; color: var(--ink); }
+.tale-body { font-size: 0.98rem; line-height: 1.9; color: var(--ink-soft); }
+.tale-lesson { margin-top: 12px; font-size: 0.92rem; line-height: 1.75; color: var(--cinnabar-deep); }
+.tale-bad .tale-lesson { color: var(--ink-faint); }
+
+/* ---------- per-chapter stage note ---------- */
+.stage-note { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 22px; padding-top: 22px; border-top: 1px dashed var(--line); }
+.stage-note-item { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: start; }
+.stage-badge { align-self: start; padding: 3px 10px; border-radius: 3px; font-family: var(--sans); font-size: 0.78rem; letter-spacing: 0.1em; color: var(--paper); background: var(--cinnabar); white-space: nowrap; }
+.stage-badge-senior { background: var(--ink-soft); }
+.stage-note-item p { font-size: 0.92rem; line-height: 1.8; color: var(--ink-soft); }
+
+@media (max-width: 720px) {
+  .stage-list { grid-template-columns: 1fr; }
+  .stage-note { grid-template-columns: 1fr; }
+}
+
+/* anchor offset under fixed nav */
+#preface, #chapters, #daily, .chapter { scroll-margin-top: 88px; }
+
 /* ---------- responsive ---------- */
 @media (max-width: 900px) {
   .nav-links { display: none; }
