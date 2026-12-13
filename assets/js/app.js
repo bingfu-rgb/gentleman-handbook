@@ -71,6 +71,37 @@
     }).join("");
   }
 
+  /* ---------- render three views (sans) ---------- */
+  function renderSans() {
+    var s = DATA.sans;
+    if (!s) return;
+    document.getElementById("sansEyebrow").textContent = s.eyebrow;
+    document.getElementById("sansTitle").textContent = s.title;
+    document.getElementById("sansLead").textContent = s.lead;
+    var list = document.getElementById("sansList");
+    if (list) {
+      list.innerHTML = s.views.map(function (v) {
+        var yes = v.yes.map(function (t) { return '<li><span class="cm-mark cm-yes">' + CHECK_SVG + '</span><span class="cm-text">' + esc(t) + "</span></li>"; }).join("");
+        var no = v.no.map(function (o) { return '<li><span class="cm-mark cm-no">' + CROSS_SVG + '</span><span class="cm-text">' + esc(o["do"]) + '<span class="cm-why">' + esc(o.why) + "</span></span></li>"; }).join("");
+        var pr = v.practice.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("");
+        var trans = v.motto.translation ? '<p class="motto-trans"><span>译</span>' + esc(v.motto.translation) + "</p>" : "";
+        return '<article class="sans-view reveal">' +
+          '<div class="sans-view-head"><span class="sans-key">' + esc(v.key) + "</span>" +
+          '<div><h3>' + esc(v.name) + " · " + esc(v.sub) + '</h3><p class="sans-q">核心问题：' + esc(v.question) + "</p></div></div>" +
+          '<blockquote class="motto"><p class="motto-text">' + esc(v.motto.text) + "</p><cite>—— " + esc(v.motto.source) + "</cite>" + trans + "</blockquote>" +
+          '<p class="sans-meaning">' + esc(v.meaning) + "</p>" +
+          '<div class="contrast">' +
+          '<div class="contrast-col contrast-junzi"><h4 class="contrast-title">应当如此</h4><ul class="cm-list">' + yes + "</ul></div>" +
+          '<div class="contrast-col contrast-xiaoren"><h4 class="contrast-title">常见误区</h4><ul class="cm-list">' + no + "</ul></div>" +
+          "</div>" +
+          '<div class="sans-practice"><h4>今日可行</h4><ul>' + pr + "</ul></div>" +
+          "</article>";
+      }).join("");
+    }
+    var note = document.getElementById("sansNote");
+    if (note) note.textContent = s.note;
+  }
+
   /* ---------- render chapters ---------- */
   function renderChapters() {
     var wrap = document.getElementById("chapterList");
@@ -256,6 +287,7 @@
   function renderToc() {
     var list = document.getElementById("tocList");
     var items = ['<a class="toc-item" href="#preface" data-target="preface"><span class="toc-idx">卷</span><span class="toc-name">何为君子</span><span class="toc-sub">总纲</span></a>'];
+    items.push('<a class="toc-item" href="#sans" data-target="sans"><span class="toc-idx">观</span><span class="toc-name">少年三观</span><span class="toc-sub">价值 / 世界 / 人生</span></a>');
     items.push('<a class="toc-item" href="#stages" data-target="stages"><span class="toc-idx">段</span><span class="toc-name">初中 / 高中</span><span class="toc-sub">分阶段</span></a>');
     DATA.chapters.forEach(function (ch) {
       items.push('<a class="toc-item" href="#ch-' + esc(ch.id) + '" data-target="ch-' + esc(ch.id) + '">' +
@@ -497,6 +529,7 @@
     });
     var sections = [];
     var pre = document.getElementById("preface"); if (pre) sections.push(["preface", pre]);
+    var sn = document.getElementById("sans"); if (sn) sections.push(["sans", sn]);
     var stg = document.getElementById("stages"); if (stg) sections.push(["stages", stg]);
     DATA.chapters.forEach(function (ch) { var s = document.getElementById("ch-" + ch.id); if (s) sections.push(["ch-" + ch.id, s]); });
     var daily = document.getElementById("daily"); if (daily) sections.push(["daily", daily]);
@@ -527,6 +560,7 @@
 
   document.addEventListener("DOMContentLoaded", function () {
     renderPreface();
+    renderSans();
     renderStages();
     renderChapters();
     renderToc();
