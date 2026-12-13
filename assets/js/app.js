@@ -156,8 +156,100 @@
         "</div>" +
         '<p class="tip reveal">' + esc(ch.tip) + "</p>" +
         stageNote +
+        assessBlock(ch) +
         "</div></article>";
     }).join("");
+  }
+
+  /* ---------- assessment ---------- */
+  function assessBlock(ch) {
+    var a = DATA.assessment;
+    var items = (a.items && a.items[ch.id]) || [];
+    if (!items.length) return "";
+    var rows = items.map(function (t, i) {
+      var nums = [1, 2, 3, 4, 5].map(function (v) {
+        return '<button type="button" class="assess-dot" data-v="' + v + '" aria-label="' + v + '分">' + v + "</button>";
+      }).join("");
+      return '<li class="assess-item" data-i="' + i + '"><span class="assess-text">' + esc(t) + '</span><span class="assess-scale">' + nums + "</span></li>";
+    }).join("");
+    return '<div class="assess" data-chapter="' + esc(ch.id) + '" data-count="' + items.length + '">' +
+      '<h3 class="practice-head"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>自评量表</h3>' +
+      '<p class="assess-intro">' + esc(a.intro) + "</p>" +
+      '<ol class="assess-list">' + rows + "</ol>" +
+      '<div class="assess-result"><span class="assess-score">尚未评分</span><span class="assess-level"></span></div>' +
+      "</div>";
+  }
+
+  function paintAssessItem(li, v) {
+    li.classList.toggle("rated", v > 0);
+    li.querySelectorAll(".assess-dot").forEach(function (b) {
+      b.classList.toggle("active", v > 0 && Number(b.getAttribute("data-v")) <= v);
+    });
+  }
+
+  function updateAssess(box) {
+    var cid = box.getAttribute("data-chapter");
+    var count = Number(box.getAttribute("data-count")) || 0;
+    var sc = store.get("junzi.assess", {});
+    var arr = sc[cid] || [];
+    var total = 0, done = 0;
+    arr.forEach(function (x) { if (x) { total += x; done++; } });
+    var scoreEl = box.querySelector(".assess-score");
+    var lvlEl = box.querySelector(".assess-level");
+    if (done === 0) { scoreEl.textContent = "尚未评分"; lvlEl.textContent = ""; return; }
+    scoreEl.textContent = "得分 " + total + " / " + (count * 5) + "（已评 " + done + "/" + count + "）";
+    var lv = DATA.assessment.levels.filter(function (l) { return total >= l.min && total <= l.max; })[0];
+    lvlEl.textContent = lv ? "· " + lv.label + "：" + lv.desc : "";
+  }
+
+  function bindAssessment() {
+    var saved = store.get("junzi.assess", {});
+    document.querySelectorAll(".assess").forEach(function (box) {
+      var cid = box.getAttribute("data-chapter");
+      var arr = saved[cid] || [];
+      box.querySelectorAll(".assess-item").forEach(function (li) {
+        var i = Number(li.getAttribute("data-i"));
+        paintAssessItem(li, arr[i] || 0);
+      });
+      updateAssess(box);
+      box.querySelectorAll(".assess-dot").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var li = btn.closest(".assess-item");
+          var i = Number(li.getAttribute("data-i"));
+          var v = Number(btn.getAttribute("data-v"));
+          var sc = store.get("junzi.assess", {});
+          var a = sc[cid] || [];
+          a[i] = v;
+          sc[cid] = a;
+          store.set("junzi.assess", sc);
+          paintAssessItem(li, v);
+          updateAssess(box);
+        });
+      });
+    });
+  }
+
+  /* ---------- render guide ---------- */
+  function renderGuide() {
+    var g = DATA.guide;
+    if (!g) return;
+    document.getElementById("guideEyebrow").textContent = g.eyebrow;
+    document.getElementById("guideTitle").textContent = g.title;
+    document.getElementById("guideLead").textContent = g.lead;
+    var box = document.getElementById("guideList");
+    if (box) {
+      box.innerHTML = g.sections.map(function (s, i) {
+        var pts = s.points.map(function (p) { return "<li>" + esc(p) + "</li>"; }).join("");
+        return '<article class="guide-item reveal">' +
+          '<div class="guide-no">' + String(i + 1).padStart(2, "0") + "</div>" +
+          '<div class="guide-body"><h3>' + esc(s.title) + "</h3><ul>" + pts + "</ul></div></article>";
+      }).join("");
+    }
+    var wk = document.getElementById("guideWeekly");
+    if (wk && g.weekly && g.weekly.length) {
+      wk.innerHTML = '<h3 class="guide-weekly-title">一次三十分钟的共读流程</h3><ol>' +
+        g.weekly.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ol>";
+    }
   }
 
   /* ---------- render toc ---------- */
@@ -172,6 +264,7 @@
         '<span class="toc-sub">' + esc(ch.subtitle) + "</span></a>");
     });
     items.push('<a class="toc-item" href="#daily" data-target="daily"><span class="toc-idx">日</span><span class="toc-name">功过格</span><span class="toc-sub">每日</span></a>');
+    items.push('<a class="toc-item" href="#guide" data-target="guide"><span class="toc-idx">导</span><span class="toc-name">共读指南</span><span class="toc-sub">家长 / 老师</span></a>');
     list.innerHTML = items.join("");
   }
 
@@ -407,6 +500,7 @@
     var stg = document.getElementById("stages"); if (stg) sections.push(["stages", stg]);
     DATA.chapters.forEach(function (ch) { var s = document.getElementById("ch-" + ch.id); if (s) sections.push(["ch-" + ch.id, s]); });
     var daily = document.getElementById("daily"); if (daily) sections.push(["daily", daily]);
+    var gd = document.getElementById("guide"); if (gd) sections.push(["guide", gd]);
 
     if (!("IntersectionObserver" in window)) return;
     var io = new IntersectionObserver(function (entries) {
@@ -436,6 +530,8 @@
     renderStages();
     renderChapters();
     renderToc();
+    renderGuide();
+    bindAssessment();
     renderDaily();
     renderTail();
     loadDaily();
