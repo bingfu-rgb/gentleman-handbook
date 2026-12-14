@@ -853,6 +853,20 @@ svg { display: block; }
 .sans-practice li::before { content: ""; position: absolute; left: 3px; top: 10px; width: 5px; height: 5px; border-radius: 50%; background: var(--cinnabar); }
 .sans-note { max-width: 52em; margin: clamp(26px, 4vw, 44px) auto 0; font-size: 1rem; line-height: 2; color: var(--ink-soft); padding: 22px 26px; border-left: 3px solid var(--cinnabar); background: rgba(156, 59, 46, 0.03); }
 
+/* ---------- reading typography: first-line indent (2 chars) ---------- */
+.preface-body p,
+.meaning p,
+.sans-meaning,
+.tale-body,
+.stages-lead,
+.sans-lead,
+.guide-lead,
+.chapters-intro p,
+.daily-head p {
+  text-indent: 2em;
+}
+.preface-body p:first-child { text-indent: 0; }
+
 /* anchor offset under fixed nav */
 #preface, #chapters, #daily, .chapter { scroll-margin-top: 88px; }
 
