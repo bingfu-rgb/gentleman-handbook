@@ -146,6 +146,44 @@
         '<div class="tale tale-bad"><p class="tale-kicker">反 · 反面事例</p><p class="tale-title">' + esc(ch.counter.title) + '</p><p class="tale-body">' + esc(ch.counter.body) + '</p><p class="tale-lesson">警示：' + esc(ch.counter.lesson) + '</p></div>' +
         "</div>";
 
+      var moneyComparison = "";
+      if (ch.moneyComparison) {
+        var mc = ch.moneyComparison;
+        var junziItems = mc.junzi.map(function (item) {
+          return '<div class="mc-item mc-junzi">' +
+            '<span class="mc-aspect">' + esc(item.aspect) + '</span>' +
+            '<span class="mc-view">' + esc(item.view) + '</span>' +
+            '<span class="mc-detail">' + esc(item.detail) + '</span>' +
+            "</div>";
+        }).join("");
+        
+        var xiaorenItems = mc.xiaoren.map(function (item) {
+          return '<div class="mc-item mc-xiaoren">' +
+            '<span class="mc-aspect">' + esc(item.aspect) + '</span>' +
+            '<span class="mc-view">' + esc(item.view) + '</span>' +
+            '<span class="mc-detail">' + esc(item.detail) + '</span>' +
+            "</div>";
+        }).join("");
+        
+        moneyComparison = '<div class="money-comparison reveal">' +
+          '<h3 class="practice-head"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M2 12h20"/></svg>金钱观对比分析</h3>' +
+          '<p class="mc-intro">' + esc(mc.intro) + '</p>' +
+          '<div class="mc-grid">' +
+            '<div class="mc-col mc-col-junzi">' +
+              '<h4 class="mc-col-title">君子的金钱观</h4>' +
+              junziItems +
+            "</div>" +
+            '<div class="mc-col mc-col-xiaoren">' +
+              '<h4 class="mc-col-title">小人的金钱观</h4>' +
+              xiaorenItems +
+            "</div>" +
+          "</div>" +
+          '<div class="mc-conclusion">' +
+            '<p>' + esc(mc.conclusion) + '</p>' +
+          "</div>" +
+        "</div>";
+      }
+
       var stageNote = '<div class="stage-note">' +
         '<div class="stage-note-item"><span class="stage-badge">初中</span><p>' + esc(ch.stage.junior) + "</p></div>" +
         '<div class="stage-note-item"><span class="stage-badge stage-badge-senior">高中</span><p>' + esc(ch.stage.senior) + "</p></div>" +
@@ -181,6 +219,7 @@
         '<h3 class="practice-head"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h13"/><circle cx="19" cy="12" r="2"/></svg>场景取舍</h3>' +
         scenes +
         "</div>" +
+        moneyComparison +
         '<div class="practice-block reveal">' +
         '<h3 class="practice-head"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>今日可行</h3>' +
         '<ul class="practice-list">' + practices + "</ul>" +

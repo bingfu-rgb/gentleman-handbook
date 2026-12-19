@@ -725,6 +725,31 @@ svg { display: block; }
 .cm-text { font-size: 0.98rem; line-height: 1.75; color: var(--ink-soft); }
 .cm-why { display: block; margin-top: 4px; font-size: 0.88rem; line-height: 1.65; color: var(--ink-faint); }
 
+/* ---------- money comparison ---------- */
+.money-comparison { margin: 36px 0; padding: clamp(24px, 3vw, 36px); background: linear-gradient(135deg, rgba(156, 59, 46, 0.04), rgba(34, 31, 25, 0.02)); border: 1px solid var(--line-strong); border-radius: 8px; }
+.mc-intro { font-size: 1.02rem; line-height: 1.95; color: var(--ink-soft); margin-bottom: 28px; text-indent: 2em; }
+.mc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 3vw, 40px); margin-bottom: 28px; }
+.mc-col { display: flex; flex-direction: column; gap: 18px; }
+.mc-col-junzi { padding-left: 20px; border-left: 3px solid var(--cinnabar); }
+.mc-col-xiaoren { padding-left: 20px; border-left: 3px solid var(--ink-faint); }
+.mc-col-title { font-family: var(--sans); font-size: 1.05rem; font-weight: 600; letter-spacing: 0.12em; margin-bottom: 8px; }
+.mc-col-junzi .mc-col-title { color: var(--cinnabar); }
+.mc-col-xiaoren .mc-col-title { color: var(--ink-faint); }
+.mc-item { display: flex; flex-direction: column; gap: 6px; padding: 16px 18px; background: var(--card); border-radius: 6px; border: 1px solid var(--line); transition: box-shadow 0.3s var(--ease), transform 0.2s var(--ease); }
+.mc-item:hover { box-shadow: 0 8px 24px -12px rgba(34, 31, 25, 0.3); transform: translateY(-2px); }
+.mc-junzi { background: rgba(156, 59, 46, 0.04); border-color: rgba(156, 59, 46, 0.2); }
+.mc-xiaoren { background: rgba(34, 31, 25, 0.03); border-color: var(--line); }
+.mc-aspect { font-family: var(--sans); font-size: 0.82rem; letter-spacing: 0.16em; color: var(--cinnabar); font-weight: 500; }
+.mc-xiaoren .mc-aspect { color: var(--ink-faint); }
+.mc-view { font-size: 1rem; font-weight: 600; line-height: 1.6; color: var(--ink); }
+.mc-detail { font-size: 0.94rem; line-height: 1.85; color: var(--ink-soft); }
+.mc-conclusion { padding: 20px 24px; background: rgba(156, 59, 46, 0.06); border-left: 3px solid var(--cinnabar); border-radius: 4px; }
+.mc-conclusion p { font-size: 1.02rem; line-height: 1.95; color: var(--ink); text-indent: 2em; }
+@media (max-width: 720px) {
+  .mc-grid { grid-template-columns: 1fr; gap: 24px; }
+  .mc-col-junzi, .mc-col-xiaoren { padding-left: 16px; }
+}
+
 .scenes { margin-bottom: 34px; }
 .scene { padding: 18px 0; border-bottom: 1px dashed var(--line); }
 .scene:last-child { border-bottom: none; }
